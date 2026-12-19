@@ -1,0 +1,400 @@
+<!--
+UCAM Modern — Unofficial Material 3 UI for UIU Portal
+ Author: Ayon Sharker @ayonsarker-git
+ Repository: https://github.com/ayonsarker-git/UIU_ucam_modern_extension.git
+ Copyright (c) 2026 Ayon Sharker. Licensed under the MIT License.
+ -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCAM Modern — UIU Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (PC) & Nav Rail (Tablet) -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="../icons/icon48.png" width="38" height="38" alt="UCAM Modern" />
+        <div class="brand-copy">
+          <div class="brand-title">UCAM Modern</div>
+          <div class="brand-sub">Unofficial UIU UI</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="home"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="academics">
+          <span class="nav-icon" data-icon="school"></span>
+          <span class="nav-label">Academics</span>
+        </button>
+        <button class="nav-item" data-view="registration">
+          <span class="nav-icon" data-icon="edit"></span>
+          <span class="nav-label">Registration</span>
+        </button>
+        <button class="nav-item" data-view="finance">
+          <span class="nav-icon" data-icon="wallet"></span>
+          <span class="nav-label">Finance</span>
+        </button>
+        <button class="nav-item" data-view="services">
+          <span class="nav-icon" data-icon="grid"></span>
+          <span class="nav-label">Services</span>
+        </button>
+        <button class="nav-item" data-view="account">
+          <span class="nav-icon" data-icon="user"></span>
+          <span class="nav-label">Account</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-tonal full-width" id="btnClassicSidebar">Switch to Classic UCAM</button>
+        <button class="btn-ghost full-width danger-text" id="btnLogout">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-heading" id="pageTitle">Dashboard</h1>
+          <div class="term-pills" id="termPills">
+            <span class="pill" id="pillCurrentTerm">Current Term</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="search-trigger" id="btnOpenSearch" title="Quick Search (Ctrl+K)">
+            <span class="nav-icon" data-icon="search"></span>
+            <span class="search-placeholder">Search modules…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <button class="icon-btn" id="btnPrivacy" title="Toggle Privacy Mask" aria-label="Toggle Privacy Mask">
+            <span class="nav-icon" data-icon="eye"></span>
+          </button>
+
+          <div class="theme-segmented" role="group" aria-label="Theme Mode">
+            <button class="seg-btn" data-theme-set="light">Light</button>
+            <button class="seg-btn active" data-theme-set="dark">Dark</button>
+            <button class="seg-btn" data-theme-set="oled">OLED</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="stat-grid">
+            <article class="card stat-card">
+              <div class="stat-label">Transcript CGPA</div>
+              <div class="stat-value sensitive" id="statCgpa">0.00</div>
+              <div class="stat-meta" id="statProgramMeta">Sync Academics for details</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Completed Credits</div>
+              <div class="stat-value sensitive" id="statCredits">0</div>
+              <div class="stat-meta" id="statCreditMeta">Active student record</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Current Balance</div>
+              <div class="stat-value sensitive" id="statBalance">0 Tk</div>
+              <div class="stat-meta" id="statBalanceNote">Negative (-) means advance</div>
+            </article>
+            <article class="card stat-card accent-card">
+              <div class="stat-label">Quick Payment</div>
+              <div class="stat-value-sm">Student Accounts</div>
+              <button class="btn-primary sm" data-nav="/Bill/StudentGeneralBillV2.aspx?mmi=40575a1742565b504e63">
+                View Bill &amp; Pay
+              </button>
+            </article>
+          </div>
+
+          <article class="card announcement-card" id="announcementCard">
+            <div class="card-head">
+              <h2 class="card-title">Important Announcement</h2>
+              <span class="badge accent">Notice</span>
+            </div>
+            <p class="announcement-body" id="announcementText">Loading announcements from UCAM…</p>
+          </article>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Class Routine</h2>
+                <div class="chip-row" id="routineFilter">
+                  <button class="chip active" data-day="ALL">All</button>
+                  <button class="chip" data-day="TODAY">Today</button>
+                </div>
+              </div>
+              <div id="routineContainer" class="stack-sm">
+                <div class="empty-state">No routine rows found yet.</div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Attendance Summary</h2>
+                <span class="badge">Live Chart</span>
+              </div>
+              <div id="attendanceContainer" class="stack-md">
+                <div class="empty-state">Waiting for attendance chart data…</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Advisor Information</h2>
+                <button class="btn-tonal sm" data-nav="/Communication/SupportTicket.aspx">Message Advisor</button>
+              </div>
+              <div class="kv-grid" id="advisorGrid">
+                <div class="kv"><span>Name</span><strong class="sensitive" id="advName">—</strong></div>
+                <div class="kv"><span>Initial</span><strong class="sensitive" id="advInitial">—</strong></div>
+                <div class="kv"><span>Room</span><strong id="advRoom">—</strong></div>
+                <div class="kv"><span>Email</span><strong class="sensitive" id="advEmail">—</strong></div>
+                <div class="kv"><span>Contact</span><strong class="sensitive" id="advPhone">—</strong></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 class="card-title">Notice Board</h2>
+                <div class="chip-row" id="noticeTabs">
+                  <button class="chip active" data-notice-tab="faculty">Faculty</button>
+                  <button class="chip" data-notice-tab="others">Others</button>
+                </div>
+              </div>
+              <div id="noticeList" class="stack-sm">
+                <div class="empty-state">No notices available.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ACADEMICS -->
+        <section class="view" id="view-academics">
+          <div class="card action-banner">
+            <div>
+              <h2 class="card-title">Academic Records &amp; Routine</h2>
+              <p class="muted">Live-synced from StudentCourseHistory.aspx using your active UCAM session.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" id="btnSyncAcademics">Sync Result History</button>
+              <button class="btn-tonal" data-nav="/Result/ItemWiseDetailsMarksForStudentV2.aspx?mmi=415d552c795d4d494e63">Item-wise Marks</button>
+              <button class="btn-tonal" data-nav="/Scheduler/WeeklyRoutineViewer.aspx?mmi=415c5f2c78574d494e63">Weekly Routine</button>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="academicStats">
+            <article class="card stat-card"><div class="stat-label">Program</div><div class="stat-value-sm" id="acadProgram">—</div><div class="stat-meta" id="acadBatch">Batch —</div></article>
+            <article class="card stat-card"><div class="stat-label">Degree Requirement</div><div class="stat-value" id="acadDegreeReq">—</div><div class="stat-meta">Total credits</div></article>
+            <article class="card stat-card"><div class="stat-label">Attempted Credits</div><div class="stat-value sensitive" id="acadAttempted">—</div><div class="stat-meta" id="acadStatus">Status: —</div></article>
+            <article class="card stat-card"><div class="stat-label">Waived / Transfer</div><div class="stat-value" id="acadWaived">0</div><div class="stat-meta" id="acadProbation">Probation: —</div></article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">Registered Courses &amp; Grades</h2>
+              <button class="btn-ghost sm" data-nav="/Student/StudentCourseHistory.aspx?mmi=40545a1642555b514e63">Open Classic Page</button>
+            </div>
+            <div class="table-wrap" id="registeredCoursesWrap">
+              <div class="empty-state">Click "Sync Result History" to load your live course history.</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">Trimester GPA Summary</h2>
+              <button class="btn-ghost sm" data-nav="/Student/RptDegreeVerification.aspx?mmi=40545a1642555b514e63">Degree Verification</button>
+            </div>
+            <div class="table-wrap" id="resultHistoryWrap">
+              <div class="empty-state">Trimester GPA summary will appear here after sync.</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: REGISTRATION -->
+        <section class="view" id="view-registration">
+          <div class="card info-strip">
+            <strong>Safe Mode Note:</strong> Course advising and requests open directly in UCAM's native forms so ASP.NET session validation stays 100% reliable. Use the orange <em>Modern Dashboard</em> button anytime to return.
+          </div>
+          <div class="module-grid">
+            <article class="card module-card" data-nav="/Registration/PreAdvising.aspx?mmi=40545a1642555b514e63">
+              <h3>Pre-Advising (New Course)</h3>
+              <p>Select courses for the upcoming trimester.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Registration/RegistrationHome.aspx?mmi=40545a1642555b514e63">
+              <h3>Registration Home</h3>
+              <p>Section selection and advising dashboard.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Registration/CourseWithdrawRequestStudent.aspx?mmi=40545a1642555b514e63">
+              <h3>Course Withdraw Request</h3>
+              <p>Submit a formal course withdrawal request.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Registration/CourseOpenRequestStudent.aspx?mmi=40545a1642555b514e63">
+              <h3>Course Open Request</h3>
+              <p>Request to open a course or additional section.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Registration/CreditLimitIncreaseRequest.aspx?mmi=40545a1642555b514e63">
+              <h3>Credit Limit Increase</h3>
+              <p>Apply to exceed standard trimester credit limit.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Student/FYPGroupSubmission.aspx?mmi=40545a1642555b514e63">
+              <h3>FYDP / Capstone Group</h3>
+              <p>Register final year design project teams.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Employee/EvaluationForm.aspx?mmi=40545a1642555b514e63">
+              <h3>Course Evaluation</h3>
+              <p>Complete mandatory faculty &amp; course evaluations.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Student/UGAApplication.aspx?mmi=40545a1642555b514e63">
+              <h3>UGA Application</h3>
+              <p>Apply for Undergraduate Assistant positions.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: FINANCE -->
+        <section class="view" id="view-finance">
+          <div class="stat-grid">
+            <article class="card stat-card">
+              <div class="stat-label">Current Balance</div>
+              <div class="stat-value sensitive" id="finBalance">0 Tk</div>
+              <div class="stat-meta" id="finBalanceStatus">Negative (-) indicates advance payment</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Billing &amp; Ledger</div>
+              <div class="stat-value-sm">Full Payment History</div>
+              <button class="btn-primary sm" data-nav="/Bill/StudentGeneralBillV2.aspx?mmi=40575a1742565b504e63">Open Bill Statement</button>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Payment Portal</div>
+              <div class="stat-value-sm">Accounts Home</div>
+              <button class="btn-tonal sm" data-nav="/Bill/BillHome.aspx?mmi=40575a1742565b504e63">Open Student Accounts</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SERVICES -->
+        <section class="view" id="view-services">
+          <div class="module-grid">
+            <article class="card module-card" data-nav="/Communication/SupportTicket.aspx">
+              <h3>Messaging with Advisor</h3>
+              <p>Direct support tickets and advisor communication.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/COE/StudentApplicationStatus.aspx?mmi=40505d1642515c514e63">
+              <h3>Official Transcript &amp; Provisional</h3>
+              <p>Apply or check COE certificate status.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/COE/TranscriptApply.aspx?mmi=40505d1642515c514e63">
+              <h3>Incomplete Transcript</h3>
+              <p>Request an ongoing/incomplete official transcript.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/COE/CertificatesApply.aspx?mmi=40505d1642515c514e63">
+              <h3>Studentship &amp; Testimonial</h3>
+              <p>Apply for studentship letters or testimonials.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Student/TransportRegistration.aspx?mmi=40515a1e42505b594e63">
+              <h3>Transport Registration</h3>
+              <p>UIU shuttle bus registration and routes.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Student/GymRegistration.aspx?mmi=40535917425258504e63">
+              <h3>GYM Registration</h3>
+              <p>Campus gymnasium membership and slots.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Security/UserRequestForIQAC.aspx">
+              <h3>IQAC</h3>
+              <p>Institutional Quality Assurance Cell portal.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+            <article class="card module-card" data-nav="/Security/UserRequestForOBE.aspx">
+              <h3>OBE</h3>
+              <p>Outcome-Based Education portal.</p>
+              <span class="module-link">Open Module →</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 6: ACCOUNT -->
+        <section class="view" id="view-account">
+          <article class="card profile-card">
+            <div class="profile-head">
+              <div class="avatar-wrap">
+                <img id="profilePhoto" class="avatar-img sensitive" alt="Student Photo" />
+                <div id="profileFallback" class="avatar-fallback">U</div>
+              </div>
+              <div>
+                <h2 class="profile-name sensitive" id="profName">UIU Student</h2>
+                <p class="muted sensitive" id="profId">ID: —</p>
+              </div>
+            </div>
+            <div class="kv-grid">
+              <div class="kv"><span>Date of Birth</span><strong class="sensitive" id="profDob">—</strong></div>
+              <div class="kv"><span>Phone</span><strong class="sensitive" id="profPhone">—</strong></div>
+              <div class="kv"><span>Father's Name</span><strong class="sensitive" id="profFather">—</strong></div>
+              <div class="kv"><span>Mother's Name</span><strong class="sensitive" id="profMother">—</strong></div>
+            </div>
+          </article>
+
+          <div class="module-grid">
+            <article class="card module-card" data-nav="/Security/LoggedInUserTrustedDevice.aspx?mmi=41485d2c6c554d494e63">
+              <h3>Trusted Devices</h3>
+              <p>Review or remove logged-in browser sessions.</p>
+              <span class="module-link">Manage Devices →</span>
+            </article>
+            <article class="card module-card" data-nav="/Admin/PasswordChangeByUser.aspx?mmi=42546d1f61444d494e63">
+              <h3>Change Password</h3>
+              <p>Update your UCAM account password.</p>
+              <span class="module-link">Update Password →</span>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <button class="bnav-item active" data-view="dashboard"><span class="nav-icon" data-icon="home"></span><span>Home</span></button>
+      <button class="bnav-item" data-view="academics"><span class="nav-icon" data-icon="school"></span><span>Acad</span></button>
+      <button class="bnav-item" data-view="registration"><span class="nav-icon" data-icon="edit"></span><span>Reg</span></button>
+      <button class="bnav-item" data-view="finance"><span class="nav-icon" data-icon="wallet"></span><span>Bill</span></button>
+      <button class="bnav-item" data-view="services"><span class="nav-icon" data-icon="grid"></span><span>More</span></button>
+      <button class="bnav-item" data-view="account"><span class="nav-icon" data-icon="user"></span><span>Me</span></button>
+    </nav>
+  </div>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Quick Search">
+      <div class="modal-search-bar">
+        <span class="nav-icon" data-icon="search"></span>
+        <input type="text" id="searchInput" placeholder="Jump to Result History, Pre-Advising, Billing, Routine…" autocomplete="off" />
+        <button class="btn-ghost sm" id="btnCloseSearch">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

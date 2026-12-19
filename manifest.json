@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "UCAM Modern (Unofficial UIU Portal UI)",
+  "version": "1.0.0",
+  "author": "Ayon Sharker / ayonsarker-git",
+  "homepage_url": "https://github.com/ayonsarker-git/UIU_ucam_modern_extension.git",
+  "description": "Clean Material Design 3 dashboard overlay for UIU UCAM portal with Light, Dark, and OLED modes.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "UCAM Modern (UIU Portal UI)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "host_permissions": ["https://ucam.uiu.ac.bd/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://ucam.uiu.ac.bd/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["app/*", "icons/*"],
+      "matches": ["https://ucam.uiu.ac.bd/*"]
+    }
+  ]
+}
