@@ -11,8 +11,15 @@ A clean, responsive **Material Design 3** dashboard overlay for the United Inter
 - **Quick Search (`Ctrl + K`):** Jump directly to Pre-Advising, Billing, Item-wise Marks, Routine, or COE services.
 - **Privacy Mask:** One-click blur for student ID, CGPA, balance, phone, and personal details when sharing your screen.
 - **Safe Native Mode:** Sensitive ASP.NET forms (Pre-Advising, Course Requests, Online Payments) open natively with a floating **Modern Dashboard** return button.
+## Screenshots
 
+| OLED Mode Dashboard | Light Mode Dashboard |
+| :---: | :---: |
+| ![OLED Dashboard](screenshots/dashboard-oled.png) | ![Light Dashboard](screenshots/dashboard-light.png) |
 
+| Registration Modules | Finance & Billing |
+| :---: | :---: |
+| ![Registration](screenshots/registration.png) | ![Finance](screenshots/finance.png) |
 
 ## Installation
 
@@ -24,7 +31,7 @@ A clean, responsive **Material Design 3** dashboard overlay for the United Inter
 ### Option 2: Manual Install (Chrome, Edge, Brave)
 1. Download the latest `ucam-modern-v1.0.0.zip` from the [Releases](https://github.com/ayonsarker-git/UIU_ucam_modern_extension.git/releases) page.
 2. Extract the `.zip` file to a permanent folder (e.g., inside `Documents`).
-3. Open `chrome://extensions`currently unavailable (or `edge://extensions`) in your browser.
+3. Open `chrome://extensions` (or `edge://extensions`) in your browser.
 4. Enable **Developer mode** (top-right corner).
 5. Click **Load unpacked** and select the extracted folder.
 6. Log in to `ucam.uiu.ac.bd` — the modern dashboard loads automatically.
